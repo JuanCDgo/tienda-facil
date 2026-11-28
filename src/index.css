@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --text-main: #0B1120;
+    --text-muted: #475569;
+    --border-color: #0B1120;
+    --border-subtle: #CBD5E1;
+    --accent-yellow: #FACC15;
+    --accent-orange: #F97316;
+    --accent-red: #EF4444;
+    --accent-green: #059669;
+  }
+
+  .dark {
+    --bg-main: #0B1120;
+    --bg-card: #131C31;
+    --bg-elevated: #1B2640;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #24324D;
+    --border-subtle: #1E293B;
+    --accent-yellow: #FACC15;
+    --accent-orange: #F97316;
+    --accent-red: #EF4444;
+    --accent-green: #10B981;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sutil trama halftone tipo manga solo para headers/banners */
+.halftone-dark {
+  background-image: radial-gradient(rgba(250, 204, 21, 0.1) 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+.halftone-light {
+  background-image: radial-gradient(rgba(11, 17, 32, 0.08) 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+/* Borde estilo cómic sutil en modo claro, limpio y nítido en modo oscuro */
+.comic-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:not(.dark) .comic-card {
+  border-color: #0B1120;
+  box-shadow: 3px 3px 0px #0B1120;
+}
+
+:not(.dark) .comic-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0B1120;
+}
+
+.dark .comic-card:hover {
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+/* Ícono 3D glossy estilo línea Fácil envolviendo el logo real del local */
+.logo-3d-badge {
+  position: relative;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 2px solid rgba(250, 204, 21, 0.85);
+  box-shadow:
+    0 6px 14px -3px rgba(0, 0, 0, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+  transform: perspective(260px) rotateX(6deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logo-3d-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.logo-3d-badge:hover {
+  transform: perspective(260px) rotateX(0deg) translateY(-1px) scale(1.03);
+}
+
+/* Scrollbar limpia */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
